@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Field Notes</title>
+<meta name="claude:search" content="A field checklist for a Taiwan endemic birding tour across Dasyueshan, Hehuanshan, Yushan (Tataka) and Alishan. Travelers log birds and mammals, attach photos or sound recordings to each species card, earn an ink stamp for each of the four stations in a field passport, and vote for the bird of the day at an evening sharing session. Each species card shows a simple drawn illustration until the traveler adds a photo; the header shows a field-passport page with four rubber-stamp designs, one per mountain. Clean data-sheet styling similar to an eBird checklist or a field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Source+Serif+4:ital,wght@1,400&display=swap">
+<style>
+/* VOICE: calm, precise, a scientist's field data sheet rather than a souvenir
+   IDEA: an expedition checklist — every species is a catalogue card that fills with your own photo
+   PICTURE: a field-passport page of four ink stamps, each pressed when its station's key species is logged
+   COLOUR and TYPE: deep forest band, white sheets, Swinhoe's-pheasant cobalt accent; Inter Tight + Inter, Source Serif italic for Latin names
+   LAYOUT: passport band of stamps, metrics row, sticky tabs, station sections with species card grids, one-column form */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F5,#0E1412);--page:light-dark(#FFFFFF,#161E1B);--ink:light-dark(#14201C,#E6ECE9);--mute:light-dark(#56635E,#9DAAA4);--line:light-dark(#DCE2DF,#2A3531);--forest:#12302A;--accent:light-dark(#2453A6,#8FB2F0);--accentBg:light-dark(#E8EEF8,#1B2740);--warn:light-dark(#8A2B1D,#F29A8A);--warnBg:light-dark(#FBEDEA,#3A201B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.sci{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--forest);color:#EAF1EE;padding:28px 0 22px}
+.top .lbl{font-size:14px;color:#A9C2B8;margin:0 0 6px}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top p.sub{margin:8px 0 0;color:#C6D6CF;max-width:62ch}
+.pass{margin-top:20px;background:#F4ECDD;color:#3A3226;border-radius:12px;padding:14px clamp(12px,2.5vw,26px) 18px;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(120,96,60,.07) 31px 32px);box-shadow:inset 0 0 0 1px rgba(120,96,60,.18)}
+.phd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(120,96,60,.25);padding-bottom:8px;margin-bottom:10px}
+.phd b{font-family:"Inter Tight",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5C4E3A}
+.phd span{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:15px;color:#6E6352}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,22px)}
+.stamp{border:0;background:none;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;border-radius:10px}
+.stamp svg{width:100%;max-width:172px;aspect-ratio:1;transform:rotate(var(--r));transition:transform .2s}
+.stamp:hover svg{transform:rotate(var(--r)) scale(1.04)}
+.stamp .cap{font-size:12.5px;line-height:1.3;color:#6E6352;text-align:center;max-width:20ch}
+.stamp .cap b{display:block;color:#3A3226;font-size:13.5px}
+.stamp.new svg{animation:thump .55s cubic-bezier(.2,.8,.3,1.25)}
+@keyframes thump{0%{transform:rotate(var(--r)) scale(1.6);opacity:0}55%{opacity:1}100%{transform:rotate(var(--r)) scale(1)}}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2C4A41;border:1px solid #2C4A41;border-radius:10px;overflow:hidden;margin-top:18px}
+.metrics div{background:#173A32;padding:12px 16px}
+.metrics b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;line-height:1.1;color:#fff}
+.metrics span{font-size:13px;color:#A9C2B8}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <p class="lbl">Taiwan Endemics · 11-day field checklist</p>
+    <h1>My Field Notes</h1>
+    <p class="sub">Log what you see on four mountains. Log a station's key species to earn its stamp. Every photo or recording you add is filed on that species' card, and anything you share with the group appears at tonight's gathering.</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkf" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="t" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+    <div class="pass">
+      <div class="phd"><b>Field passport</b><span id="passN">0 of 4 stamped</span></div>
+      <div class="stamps" id="stamps"></div>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div><b id="mSeen">0</b><span id="mSeenL">species logged</span></div>
+      <div><b id="mPhoto">0</b><span>species with your photo</span></div>
+      <div><b id="mSt">0 / 4</b><span>stations stamped</span></div>
+      <div><b id="mSw">0 / 3</b><span>Swinhoe species found</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:4px;padding-block:8px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.tabs a[aria-current=page]{background:var(--page);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.toast .undo{margin-left:12px;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:32px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:18px;background:var(--page);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}.links a:hover{border-color:var(--accent)}
+.lg{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:12px;font-weight:700;color:#fff}.lg.eb{background:#1C6E3D}.lg.ml{background:#2E5F8F}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20;max-width:90vw}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#notebook" data-tab="notebook">Checklist</a>
+    <a href="#add" data-tab="add">Add a sighting</a>
+    <a href="#tonight" data-tab="tonight">Tonight's sharing</a>
+  </div>
+</nav>
+
+<style>
+main{padding:24px 0 64px}
+.station{margin-bottom:34px}
+.sthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.sthead .no{font-size:13px;font-weight:600;color:var(--accent)}
+.sthead h2{font-size:28px;margin-top:2px}
+.sthead h2 small{font-size:16px;color:var(--mute);font-weight:500;margin-left:6px}
+.sthead p{margin:6px 0 0;color:var(--mute);max-width:70ch;font-size:15px}
+.stprog{font-size:14px;color:var(--mute);text-align:right}
+.stprog b{display:block;color:var(--ink);font-size:16px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;width:160px;margin-left:auto}.bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.sp{background:var(--page);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.sp.on{border-color:var(--accent)}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--bg),var(--line));display:grid;place-items:center;color:var(--mute);font-size:13px;border:0;padding:0;width:100%}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.ph .il{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.82);color:#3B4A44;font-size:11px;padding:1px 7px;border-radius:10px}
+.sp .ph:hover svg .bird{transform:translateY(-2px)}.ph svg .bird{transition:transform .25s}
+.cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}
+.bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.bd h3{font-size:17px}
+.bd .sci{font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+.tag{font-size:12px;padding:2px 7px;border-radius:4px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.tag.w{background:var(--warnBg);color:var(--warn);border-color:transparent}
+.acts{display:flex;gap:8px;margin-top:auto}
+.btn{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--page);font-weight:600;font-size:14px}
+.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main>
+  <div class="wrap">
+    <section id="v-notebook" aria-label="Checklist">
+      <div id="stations"></div>
+      <p class="note">Species pictures are simplified drawings for this demo, not field-guide plates. Tap <b>Log</b> when you see a species; logging a station's key species earns its stamp in the field passport. <b>Add photo</b> files a picture or sound recording on that card; open a card to remove anything you added. Each mountain links to its eBird hotspot and to Merlin for help with IDs.</p>
+    </section>
+
+<style>
+.form{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px);max-width:720px;display:flex;flex-direction:column;gap:18px}
+.form h2{font-size:28px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend{font-weight:600;font-size:15px}
+.field select,.field textarea,.field input[type=file]{font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:46px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--line);background:var(--page);padding:10px 12px;text-align:left;min-height:44px}
+.seg button:first-child{border-left:0}
+.seg button span{display:block;font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--accentBg);box-shadow:inset 0 -2px 0 var(--accent)}
+.warn{margin:0;padding:10px 12px;border-radius:8px;background:var(--warnBg);color:var(--warn);font-size:14px}
+.prev{display:flex;gap:12px;align-items:center}.prev img{width:120px;height:90px;object-fit:cover;border-radius:6px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--page);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,16,.5)}
+dialog form{border:0;max-width:none}
+.dlgx{align-self:flex-end;border:0;background:none;font-size:15px;color:var(--mute);min-height:44px}
+.gal{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.gi{margin:0;display:flex;flex-direction:column;gap:6px;flex:none}.gi audio{width:220px}.rm{min-height:36px;border:1px solid var(--line);background:var(--page);border-radius:8px;font-size:13px;font-weight:600;color:var(--warn)}
+.prev{flex-wrap:wrap}.gal svg{width:160px;height:120px;border-radius:6px;flex:none}.gal img{width:96px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+@media(max-width:600px){.seg{grid-template-columns:minmax(0,1fr)}.seg button{border-left:0;border-top:1px solid var(--line)}.seg button:first-child{border-top:0}}
+</style>
+    <section id="v-add" hidden>
+      <form class="form" id="form" novalidate>
+        <h2>Add a sighting</h2>
+        <div class="field"><label for="sp">Species</label><select id="sp"></select></div>
+        <div class="field">
+          <label for="media">Photo or sound recording</label>
+          <input id="media" type="file" accept="image/*,audio/*">
+          <span class="note">The photo is filed on this species' card in your checklist. No signal on the mountain? It waits on your phone until the lodge. Your bird guide confirms the ID.</span>
+          <div class="prev" id="prev"></div>
+        </div>
+        <div class="field"><label for="txt">Field note</label><textarea id="txt" rows="3" placeholder="Behaviour, numbers, where it was"></textarea></div>
+        <div class="field"><span class="legend" id="scL">Who can see this</span><div class="seg" role="group" aria-labelledby="scL" id="seg"></div></div>
+        <p class="warn" id="warn" hidden>Sensitive species: when shared, the exact location is hidden and only the mountain is shown.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn pri" type="submit">Save to checklist</button><span class="note" id="saved" role="status"></span></div>
+      </form>
+    </section>
+
+<style>
+.tonhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end;margin-bottom:16px}
+.tonhead h2{font-size:28px;margin-top:2px}.tonhead p{margin:6px 0 0;color:var(--mute)}
+.botd{background:var(--forest);color:#EAF1EE;border-radius:10px;padding:12px 18px}
+.botd small{display:block;font-size:13px;color:#A9C2B8}.botd b{font-family:"Inter Tight",sans-serif;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card audio{width:100%;margin-top:6px}
+.exp{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.exp a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--page)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);text-align:center}
+</style>
+    <section id="v-tonight" hidden>
+      <div class="tonhead">
+        <div><span class="no note">Evening gathering</span><h2>Tonight's sharing</h2><p>Only sightings shared with the group appear here. Vote for the Bird of the Day.</p></div>
+        <div class="botd"><small>Bird of the Day</small><b id="botd">—</b></div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="exp">
+        <a href="https://ebird.org" target="_blank" rel="noopener">Send my checklist to eBird</a>
+        <a href="https://www.inaturalist.org" target="_blank" rel="noopener">Share on iNaturalist</a>
+      </div>
+      <p class="note">Margaret, Tom and Linda are sample group members for this demo. <button type="button" id="reset" class="btn" style="min-height:32px;margin-left:6px">Reset demo</button></p>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form class="form" id="dform" method="dialog" novalidate>
+    <button type="button" class="dlgx" id="dclose">Close</button>
+    <div><h2 id="dname" style="font-size:24px"></h2><span class="sci" id="dsci"></span></div>
+    <div class="gal" id="dgal"></div>
+    <div class="field"><label for="dmedia">Photo or sound recording</label><input id="dmedia" type="file" accept="image/*,audio/*"><div class="prev" id="dprev"></div></div>
+    <div class="field"><label for="dtxt">Field note</label><textarea id="dtxt" rows="2" placeholder="Behaviour, numbers, where it was"></textarea></div>
+    <div class="field"><span class="legend" id="dscL">Who can see this</span><div class="seg" role="group" aria-labelledby="dscL" id="dseg"></div></div>
+    <p class="warn" id="dwarn" hidden>Sensitive species: when shared, the exact location is hidden and only the mountain is shown.</p>
+    <div><button class="btn pri" type="submit">Save to this card</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const ST=[
+ {id:'dxs',hs:'L5612524',hsn:'Dasyueshan Forest Road 23–35K',n:1,name:'Dasyueshan',zh:'大雪山',ch:'The Naturalist',elev:2996,el:'up to 2,996 m',key:'swinhoe',story:"In the 1860s, British consul Robert Swinhoe recorded Taiwan's birds for the Western world. The island's blue pheasant still bears his name.",
+  sp:[['swinhoe',"Swinhoe's Pheasant",'Lophura swinhoii','sw','sens'],['partridge','Taiwan Partridge','Arborophila crudigularis','sens'],['barwing','Taiwan Barwing','Actinodura morrisoniana'],['liocichla','Taiwan Liocichla','Liocichla steerii'],['yuhina','Taiwan Yuhina','Yuhina brunneiceps'],['sibia','White-eared Sibia','Heterophasia auricularis'],['magpie','Taiwan Blue Magpie','Urocissa caerulea'],['macaque','Formosan Macaque','Macaca cyclopis','mam']]},
+ {id:'hhs',hs:'L1757992',hsn:'Hehuan Mountains',n:2,name:'Hehuanshan',zh:'合歡山',ch:'The Sky Island',elev:3275,el:'3,275 m at Wuling',key:'rosefinch',story:"Cut off since the Ice Age, Taiwan's high peaks became islands in the sky, where birds evolved on their own.",
+  sp:[['rosefinch','Taiwan Rosefinch','Carpodacus formosanus'],['flamecrest','Flamecrest','Regulus goodfellowi'],['robin','Collared Bush Robin','Tarsiger johnstoniae'],['laughingthrush','White-whiskered Laughingthrush','Trochalopteron morrisonianum'],['fulvetta','Taiwan Fulvetta','Fulvetta formosana'],['bushwarbler','Taiwan Bush Warbler','Locustella alishanensis']]},
+ {id:'ysn',hs:'L2273817',hsn:'Tataka Visitor Center',n:3,name:'Yushan · Tataka',zh:'玉山',ch:'The Roof of Northeast Asia',elev:2610,el:'2,610 m at Tataka',key:'mikado',story:"At 3,952 m, Yushan is the highest peak in Northeast Asia. In 1906, two tail feathers in an Indigenous hunter's headdress revealed the Mikado Pheasant. Two dawns at Tataka give you two chances to meet it.",
+  sp:[['mikado','Mikado Pheasant','Syrmaticus mikado','sens'],['sambar','Formosan Sambar','Rusa unicolor swinhoei','mam','sw'],['serow','Formosan Serow','Capricornis swinhoei','mam','sw'],['marten','Yellow-throated Marten','Martes flavigula','mam'],['bullfinch','Taiwan Bullfinch','Pyrrhula owstoni'],['yellowtit','Yellow Tit','Machlolophus holsti']]},
+ {id:'als',hs:'L5600913',hsn:'Alishan Xiaoliyuanshan Lookout',n:4,name:'Alishan',zh:'阿里山',ch:'The Next Discoverer',elev:2216,el:'2,216 m',key:'cupwing',story:"Among giant cypresses and the old forest railway, your notebook is finished. Every photo and recording you share becomes a record for the next discoverer.",
+  sp:[['cupwing','Taiwan Cupwing','Pnoepyga formosana'],['shortwing','Taiwan Shortwing','Brachypteryx goodfellowi'],['niltava','Taiwan Vivid Niltava','Niltava vivida'],['muntjac',"Reeves's Muntjac",'Muntiacus reevesi micrurus','mam']]}
+];
+const ALL={};ST.forEach(s=>s.sp.forEach(([id,n,sci,...f])=>ALL[id]={name:n,sci,mam:f.includes('mam'),sens:f.includes('sens'),sw:f.includes('sw'),st:s}));
+const IDS=Object.keys(ALL),SW=IDS.filter(k=>ALL[k].sw);
+const SC=[['private','Only me','Kept in your checklist'],['group','My group',"Shown at tonight's sharing"],['public','Public','Group plus a shareable trip page']];
+const SCN={private:'Only me',group:'Group',public:'Public'};
+const KEY='fieldnotes-v3';
+const START=()=>({seen:{swinhoe:1,partridge:1,yuhina:1,sibia:1,magpie:1,flamecrest:1,robin:1,sambar:1},
+ entries:[{id:'e1',sp:'swinhoe',who:'Margaret',time:'06:42',scope:'group',votes:5,voted:0,note:''},
+  {id:'e2',sp:'partridge',who:'Tom',time:'07:15',scope:'public',votes:3,voted:0,note:''},
+  {id:'e3',sp:'sibia',who:'Linda',time:'09:30',scope:'group',votes:2,voted:0,note:''}]});
+let S=START();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.seen&&Array.isArray(v.entries))S=v;}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const TINT={dxs:['#CFE3D8','#9DC2AE','#6E9C84'],hhs:['#D6DEEA','#A9B9CF','#7C8FAB'],ysn:['#DCD8E8','#B0A9C8','#8579A3'],als:['#E6DEC9','#C6B994','#9C8E63']};
+const PAL={
+ swinhoe:['ph','#1E2A5A','#2A3F7A','#F2F2F2','#C8102E','#F2F2F2','#9E3B2B'],
+ mikado:['ph','#1A2240','#26305A','#2A3460','#C8102E','#1A2240','#EDEDED'],
+ partridge:['pa','#6C5A47','#8B8F96','#4E4034','#D9482B','#FFFFFF'],
+ barwing:['ps','#7A5A3A','#9C7550','#4A3424','#3A2A1C','#B8804C'],
+ liocichla:['ps','#6B7B3E','#8B9A55','#C0392B','#3A3A3A','#7D8590'],
+ yuhina:['ps','#7B5E44','#E9E1D5','#6A503A','#3A2A1C','#8B6A4C','crest'],
+ sibia:['ps','#6E7680','#C46A3A','#5A616A','#222222','#1E1E1E'],
+ magpie:['mg','#2F5BB7','#3A6BD0','#2F5BB7','#D62828','#111111'],
+ rosefinch:['ps','#9E2B47','#C25472','#6E2236','#6E5A50','#B23A5A'],
+ flamecrest:['ps','#7A8F3A','#C9CF8A','#56652A','#222222','#F4A300'],
+ robin:['ps','#2E3440','#E07B24','#262B33','#111111','#2E3440'],
+ laughingthrush:['ps','#6B4F3A','#8E6E52','#B08A3A','#222222','#5A6066'],
+ fulvetta:['ps','#8A7F70','#E8E3DA','#6E6458','#3A3A3A','#A0A4A8'],
+ bushwarbler:['ps','#7A5E43','#B8A48A','#664D36','#3A2A1C','#7A5E43'],
+ bullfinch:['ps','#8A8E95','#B08A6A','#3B3E44','#111111','#111111'],
+ yellowtit:['ps','#F2C230','#F6D660','#222222','#222222','#1E1E1E','crest'],
+ cupwing:['cw','#6B4E35','#C9A27A','#5A402B','#2A1E14','#6B4E35'],
+ shortwing:['ps','#2C3E6B','#3E5285','#24345A','#111111','#2C3E6B'],
+ niltava:['ps','#2E50A8','#E8892A','#24408A','#111111','#3A64C8'],
+ macaque:['mq','#7A6E60','#E3A49A'],sambar:['dr','#5A4330','#3E2E21',1],serow:['gt','#3E3A35','#2A2724'],
+ marten:['mt','#3B2A20','#E3B341'],muntjac:['dr','#A0603A','#7A4528',0]};
+function scene(st,inner){const t=TINT[st]||TINT.dxs,g='g'+Math.random().toString(36).slice(2,7);
+ return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F4EC"/><stop offset="1" stop-color="${t[0]}"/></linearGradient></defs><rect width="160" height="120" fill="url(#${g})"/><path d="M0 78 L28 56 L50 70 L78 44 L106 66 L128 52 L160 72 V120 H0Z" fill="${t[1]}" opacity=".55"/><path d="M0 96 C40 86 80 100 120 90 S160 92 160 92 V120 H0Z" fill="${t[2]}" opacity=".7"/><path d="M14 104 l6 -14 l6 14Z M138 102 l5 -12 l5 12Z" fill="${t[2]}"/><g class="bird">${inner}</g></svg>`;}
+function art(id){const p=PAL[id]||['ps','#777','#aaa','#555','#222','#777'],[k,a,b,c,d,e,f]=p,st=ALL[id]?ALL[id].st.id:'dxs';let x='';
+ if(k==='ps'||k==='mg'||k==='cw'){const long=k==='mg',tiny=k==='cw';
+  x=`${tiny?'':`<path d="M62 70 L${long?18:38} ${long?96:84} L${long?26:44} ${long?100:88} L68 76Z" fill="${c}"/>${long?'<path d="M18 96 l8 4 l-3 3 l-8 -4Z" fill="#fff"/>':''}`}
+  <line x1="78" y1="86" x2="76" y2="96" stroke="${long?d:'#5A4A3A'}" stroke-width="2"/><line x1="86" y1="86" x2="88" y2="96" stroke="${long?d:'#5A4A3A'}" stroke-width="2"/><line x1="70" y1="96" x2="96" y2="96" stroke="#6B5640" stroke-width="3"/>
+  <ellipse cx="82" cy="72" rx="${tiny?17:22}" ry="${tiny?15:16}" fill="${a}"/><ellipse cx="86" cy="78" rx="${tiny?11:14}" ry="${tiny?8:9}" fill="${b}"/><path d="M66 68 Q80 58 94 70 Q82 76 66 72Z" fill="${c}" opacity=".9"/>
+  <circle cx="102" cy="58" r="${tiny?9:11}" fill="${e||a}"/>${f==='crest'?`<path d="M96 50 L100 38 L106 49Z" fill="${e}"/>`:''}<path d="M111 57 L${long?124:121} 59 L111 62Z" fill="${d}"/><circle cx="105" cy="56" r="2" fill="#111"/>${id==='sibia'?'<ellipse cx="100" cy="60" rx="5" ry="3" fill="#fff"/>':''}${id==='robin'?'<path d="M96 54 q6 -3 12 0" stroke="#fff" stroke-width="1.6" fill="none"/>':''}${id==='laughingthrush'?'<path d="M100 64 l8 2" stroke="#fff" stroke-width="2"/>':''}${id==='shortwing'?'<path d="M100 53 q5 -2 9 1" stroke="#fff" stroke-width="1.6" fill="none"/>':''}`;}
+ else if(k==='ph'||k==='pa'){const pa=k==='pa';
+  x=`${pa?`<path d="M58 74 L48 80 L60 80Z" fill="${c}"/>`:`<path d="M62 72 Q30 86 6 104 L12 108 Q40 92 66 80Z" fill="${c}"/><path d="M62 74 Q34 90 12 106" stroke="${f||'#ccc'}" stroke-width="2" fill="none" stroke-dasharray="${id==='mikado'?'5 4':'0'}"/>`}
+  <line x1="78" y1="88" x2="76" y2="100" stroke="${pa?d:'#9A8A7A'}" stroke-width="2.5"/><line x1="88" y1="88" x2="90" y2="100" stroke="${pa?d:'#9A8A7A'}" stroke-width="2.5"/>
+  <ellipse cx="82" cy="74" rx="${pa?22:27}" ry="${pa?17:18}" fill="${a}"/><path d="M64 70 Q82 58 100 70 Q84 80 64 76Z" fill="${b}"/>${!pa&&f?`<path d="M70 66 Q82 60 94 68" stroke="${f}" stroke-width="3" fill="none" opacity=".85"/>`:''}
+  <path d="M98 66 Q104 52 106 44 L114 46 Q112 58 104 72Z" fill="${a}"/><circle cx="110" cy="44" r="8" fill="${a}"/>${!pa?`<path d="M105 38 Q102 30 98 34" stroke="${e}" stroke-width="3" fill="none"/><ellipse cx="111" cy="45" rx="5" ry="6" fill="${d}"/>`:`<path d="M104 48 q6 6 12 0" stroke="${e}" stroke-width="2" fill="none"/>`}<path d="M117 44 L123 46 L117 48Z" fill="#C9B99A"/><circle cx="111" cy="42" r="1.8" fill="#111"/>`;}
+ else if(k==='dr'||k==='gt'){const g=k==='gt';
+  x=`<g stroke="${b}" stroke-width="3.5"><line x1="62" y1="80" x2="60" y2="102"/><line x1="70" y1="82" x2="70" y2="102"/><line x1="96" y1="82" x2="96" y2="102"/><line x1="104" y1="80" x2="106" y2="102"/></g>
+  <ellipse cx="82" cy="74" rx="${g?26:28}" ry="${g?15:13}" fill="${a}"/>${g?`<path d="M92 62 Q100 56 108 62 L104 72Z" fill="${b}"/>`:''}<path d="M100 70 L110 50 L118 52 L108 76Z" fill="${a}"/><ellipse cx="116" cy="50" rx="${g?7:8}" ry="6" fill="${a}"/><path d="M110 44 L106 36 L113 42Z" fill="${b}"/>
+  ${c?`<path d="M112 44 L110 30 M110 34 L104 30 M114 44 L118 30 M118 34 L124 31" stroke="#7A6248" stroke-width="2" fill="none"/>`:g?'<path d="M113 44 l-1 -8 M117 44 l1 -8" stroke="#222" stroke-width="2.2"/>':'<path d="M113 44 l-1 -6 M117 44 l2 -6" stroke="#7A6248" stroke-width="1.8"/>'}<circle cx="118" cy="49" r="1.6" fill="#111"/><path d="M56 70 l-6 -4" stroke="${a}" stroke-width="4"/>`;}
+ else if(k==='mq'){x=`<path d="M60 92 Q40 96 34 84" stroke="${a}" stroke-width="5" fill="none"/><ellipse cx="80" cy="82" rx="20" ry="18" fill="${a}"/><circle cx="82" cy="56" r="14" fill="${a}"/><ellipse cx="84" cy="58" rx="9" ry="8" fill="${b}"/><circle cx="80" cy="56" r="1.6" fill="#222"/><circle cx="87" cy="56" r="1.6" fill="#222"/><rect x="66" y="94" width="10" height="6" rx="3" fill="${a}"/><rect x="86" y="94" width="10" height="6" rx="3" fill="${a}"/>`;}
+ else if(k==='mt'){x=`<path d="M52 80 Q26 82 16 70" stroke="${a}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="80" rx="30" ry="10" fill="${a}"/><ellipse cx="108" cy="74" rx="11" ry="8" fill="${a}"/><path d="M100 78 Q108 86 116 78" fill="${b}"/><circle cx="112" cy="72" r="1.6" fill="#fff"/><g stroke="${a}" stroke-width="4"><line x1="62" y1="86" x2="60" y2="98"/><line x1="96" y1="86" x2="98" y2="98"/></g>`;}
+ return scene(st,x);}
+let scope='group',dscope='group',media=null,dmedia=null,dsp=null;
+function toast(t,undo){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.className='undo';b.onclick=()=>{undo();d.remove();};d.appendChild(b);}const dl=$('dlg');(dl.open?dl:document.body).appendChild(d);setTimeout(()=>d.remove(),undo?6000:2600);}
+function removeEntry(id){const i=S.entries.findIndex(e=>e.id===id);if(i<0)return;const [x]=S.entries.splice(i,1);save();render();if(dsp&&$('dlg').open)gallery(dsp);
+ toast(`Removed from ${ALL[x.sp].name}`,()=>{S.entries.splice(Math.min(i,S.entries.length),0,x);save();render();if(dsp&&$('dlg').open)gallery(dsp);toast('Restored');});}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:S.seen,entries:S.entries.map(({url,...r})=>r)}));return true}catch(e){return false}}
+const mine=id=>S.entries.filter(e=>e.sp===id&&e.who==='You'&&e.img);
+const myMedia=id=>S.entries.filter(e=>e.sp===id&&e.who==='You'&&(e.img||e.url));
+const stDone=s=>!!S.seen[s.key];
+
+const INK={dxs:'#2F6B4E',hhs:'#2F539B',ysn:'#B23A2E',als:'#8A5A24'},PAPER='#F4ECDD',ROT=['-6deg','4deg','-3deg','6deg'];
+let prevDone=null;
+function stampArt(id,k){const L=`fill="none" stroke="${k}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;
+ if(id==='dxs')return `<path d="M2 54 L30 16 L44 32 L60 10 L98 54" ${L}/>${[[18,22],[30,30],[44,26],[58,32],[72,24],[84,20]].map(([x,h])=>`<path d="M${x} 54 L${x+6} ${54-h} L${x+12} 54Z" fill="${k}"/>`).join('')}<path d="M0 55.5 H100" ${L}/>`;
+ if(id==='hhs')return `<path d="M2 38 L18 12 L28 24 L42 2 L56 22 L66 14 L80 30 L98 38" ${L}/><path d="M38 8 L42 2 L46 8 M62 18 L66 14 L70 18" ${L} stroke-width="1.6"/><path d="M4 46 Q14 40 24 46 T44 46 T64 46 T84 46 T100 46" ${L} stroke-width="1.8"/><path d="M0 54 Q10 48 20 54 T40 54 T60 54 T80 54 T100 54" ${L} stroke-width="1.8"/><path d="M86 4 l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.7 -2.4 3.6 -.4Z" fill="${k}"/>`;
+ if(id==='ysn')return `${[200,220,240,260,280,300,320,340].map(a=>{const r=a*Math.PI/180;return `<line x1="${50+12*Math.cos(r)}" y1="${8+12*Math.sin(r)}" x2="${50+26*Math.cos(r)}" y2="${8+26*Math.sin(r)}" stroke="${k}" stroke-width="2" stroke-linecap="round"/>`}).join('')}<path d="M6 56 L50 8 L94 56Z" fill="${k}"/><path d="M39 20 L50 8 L61 20 L56 18 L50 24 L44 18Z" fill="${PAPER}"/>`;
+ return `<rect x="45" y="22" width="10" height="26" fill="${k}"/><circle cx="50" cy="16" r="15" fill="${k}"/><circle cx="35" cy="24" r="10" fill="${k}"/><circle cx="65" cy="24" r="10" fill="${k}"/><path d="M0 48 H100 M0 54 H100" ${L} stroke-width="1.8"/>${[6,18,30,42,54,66,78,90].map(x=>`<line x1="${x}" y1="46" x2="${x}" y2="56" stroke="${k}" stroke-width="2"/>`).join('')}`;}
+function scallop(r0,r1,n){let d='';for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,m=(i-.5)/n*2*Math.PI,x=100+r0*Math.cos(a),y=100+r0*Math.sin(a);d+=i?` Q${(100+r1*Math.cos(m)).toFixed(1)} ${(100+r1*Math.sin(m)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`;}return d+'Z';}
+const HEX=r=>[0,60,120,180,240,300].map(a=>`${(100+r*Math.cos(a*Math.PI/180)).toFixed(1)},${(100+r*Math.sin(a*Math.PI/180)).toFixed(1)}`).join(' ');
+function stampSVG(s,ok){const n=s.n,k=ok?INK[s.id]:'#B9AC93',sw=ok?5:2,dash=ok?'':' stroke-dasharray="6 6"',T=`font-family="Inter Tight,Inter,sans-serif" font-weight="700" fill="${k}"`;
+ const circ=n===1||n===3;let o='';
+ if(n===1)o=`<circle cx="100" cy="100" r="92" fill="none" stroke="${k}" stroke-width="${sw}"${dash}/>`+(ok?`<circle cx="100" cy="100" r="86" fill="none" stroke="${k}" stroke-width="1.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="${k}" stroke-width="1.8"/>`:'');
+ if(n===2)o=`<polygon points="${HEX(93)}" fill="none" stroke="${k}" stroke-width="${sw}"${dash}/>`+(ok?`<polygon points="${HEX(85)}" fill="none" stroke="${k}" stroke-width="1.5"/><path d="M48 64 H152 M48 128 H152" stroke="${k}" stroke-width="1.4"/>`:'');
+ if(n===3)o=`<path d="${scallop(89,96,30)}" fill="none" stroke="${k}" stroke-width="${ok?4:2}"${dash}/>`+(ok?`<circle cx="100" cy="100" r="83" fill="none" stroke="${k}" stroke-width="1.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="${k}" stroke-width="1.8"/>`:'');
+ if(n===4)o=`<rect x="9" y="9" width="182" height="182" rx="20" fill="none" stroke="${k}" stroke-width="${sw}"${dash}/>`+(ok?`<rect x="17" y="17" width="166" height="166" rx="13" fill="none" stroke="${k}" stroke-width="1.5"/><path d="M30 62 H170 M30 130 H170" stroke="${k}" stroke-width="1.4"/>`:'');
+ if(!ok)return `<svg viewBox="0 0 200 200" aria-hidden="true">${o}<text x="100" y="112" text-anchor="middle" ${T} font-size="46" opacity=".55">${n}</text><text x="100" y="138" text-anchor="middle" ${T} font-size="11" letter-spacing="2">${esc(s.name.toUpperCase())}</text></svg>`;
+ const sp=esc(ALL[s.key].name.toUpperCase()),el=`${s.zh} · ${s.elev.toLocaleString()} M`;let body;
+ if(circ){const pid='rp'+s.id;
+  body=`<defs><path id="${pid}t" d="M26 100 A74 74 0 1 1 174 100 A74 74 0 1 1 26 100"/><path id="${pid}b" d="M19 100 A81 81 0 0 0 181 100"/></defs>
+  <text ${T} font-size="${s.ch.length>18?9.5:11}" letter-spacing="1.6"><textPath href="#${pid}t" startOffset="25%" text-anchor="middle">${esc(s.ch.toUpperCase())}</textPath></text>
+  <text ${T} font-size="11" letter-spacing="1.4"><textPath href="#${pid}b" startOffset="50%" text-anchor="middle">${esc(el)}</textPath></text>
+  <circle cx="22" cy="100" r="2.6" fill="${k}"/><circle cx="178" cy="100" r="2.6" fill="${k}"/>
+  <text x="100" y="66" text-anchor="middle" ${T} font-size="8.5" letter-spacing="1.8">NO. ${n}</text>
+  <g transform="translate(59 72) scale(.82)">${stampArt(s.id,k)}</g>
+  <text x="100" y="133" text-anchor="middle" ${T} font-size="${sp.length>16?6.6:8}" letter-spacing=".8">${sp}</text>`;}
+ else{const hx=n===2;body=`<text x="100" y="${hx?45:42}" text-anchor="middle" ${T} font-size="${hx?8:9}" letter-spacing="2.4">STATION ${n}</text>
+  <text x="100" y="${hx?57:55}" text-anchor="middle" ${T} font-size="${hx?9.5:11}" letter-spacing="1.1">${esc(s.ch.toUpperCase())}</text>
+  <g transform="translate(55 70) scale(.9)">${stampArt(s.id,k)}</g>
+  <text x="100" y="${hx?142:146}" text-anchor="middle" ${T} font-size="${sp.length>16?7.4:hx?8.2:9}" letter-spacing="1">${sp}</text>
+  <text x="100" y="${hx?155:162}" text-anchor="middle" ${T} font-size="${hx?9:10.5}" letter-spacing="1.1">${esc(el)}</text>`;}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#inkf)" opacity=".93">${o}${body}</g></svg>`;}
+function profile(){
+ const done=ST.map(stDone);
+ $('stamps').innerHTML=ST.map((s,i)=>{const ok=done[i],nw=prevDone&&ok&&!prevDone[i];
+  return `<button type="button" class="stamp${nw?' new':''}" data-jump="${s.id}" style="--r:${ok?ROT[i]:'0deg'}" aria-label="Station ${s.n}, ${esc(s.name)}: ${ok?'stamped':'not stamped yet, log the '+esc(ALL[s.key].name)}. Go to station.">${stampSVG(s,ok)}<span class="cap">${ok?`<b>${esc(s.name)}</b>Stamped`:`<b>${esc(s.name)}</b>Log the ${esc(ALL[s.key].name)}`}</span></button>`;}).join('');
+ $('passN').textContent=`${done.filter(Boolean).length} of 4 stamped`;prevDone=done;
+}
+
+
+function metrics(){
+ const seen=IDS.filter(k=>S.seen[k]).length;$('mSeen').textContent=seen;$('mSeenL').textContent=`of ${IDS.length} species logged`;
+ $('mPhoto').textContent=IDS.filter(k=>mine(k).length).length;
+ $('mSt').textContent=`${ST.filter(stDone).length} / 4`;
+ $('mSw').textContent=`${SW.filter(k=>S.seen[k]).length} / ${SW.length}`;
+}
+
+function card(id){
+ const b=ALL[id],ph=mine(id),last=ph[ph.length-1],on=!!S.seen[id];
+ const tags=[b.mam?'Mammal':'Endemic',b.sw?'Named after Swinhoe':'',id===b.st.key?'Key species':''].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('')+(b.sens?'<span class="tag w">Location protected</span>':'');
+ return `<article class="sp${on?' on':''}" data-sp="${id}">
+ <button type="button" class="ph" data-open="${id}" aria-label="${ph.length?'View photos of ':'Add a photo of '}${esc(b.name)}">${last?`<img src="${last.img}" alt="${esc(b.name)}, your photo">`:art(id)+'<span class="il">Illustration · add your photo</span>'}${ph.length>1?`<span class="cnt">${ph.length} photos</span>`:''}</button>
+ <div class="bd"><h3>${esc(b.name)}</h3><span class="sci">${esc(b.sci)}</span><div class="tags">${tags}</div>
+ <div class="acts"><button type="button" class="btn" data-log="${id}" aria-pressed="${on}">${on?'Logged':'Log'}</button><button type="button" class="btn" data-open="${id}">Add photo</button></div></div></article>`;
+}
+function stations(){
+ $('stations').innerHTML=ST.map(s=>{const c=s.sp.filter(([id])=>S.seen[id]).length;
+  return `<section class="station" id="st-${s.id}"><div class="sthead"><div><span class="no">Station ${s.n} · ${esc(s.ch)}</span><h2>${esc(s.name)}<small>${s.zh} · ${esc(s.el)}</small></h2><p>${esc(s.story)}</p>
+  <div class="links"><a href="https://ebird.org/hotspot/${s.hs}" target="_blank" rel="noopener"><i class="lg eb">e</i>eBird hotspot · ${esc(s.hsn)}</a><a href="https://ebird.org/submit" target="_blank" rel="noopener"><i class="lg eb">+</i>Submit a checklist</a><a href="https://merlin.allaboutbirds.org/" target="_blank" rel="noopener"><i class="lg ml">M</i>Merlin Sound ID &amp; Photo ID</a></div></div>
+  <div class="stprog"><b>${c} / ${s.sp.length} logged</b>${stDone(s)?'Station complete':'Log the '+esc(ALL[s.key].name)+' to complete'}<div class="bar"><i style="width:${Math.round(c/s.sp.length*100)}%"></i></div></div></div>
+  <div class="grid">${s.sp.map(([id])=>card(id)).join('')}</div></section>`;}).join('');
+}
+function segs(el,cur){el.innerHTML=SC.map(([id,l,d])=>`<button type="button" data-scope="${id}" aria-pressed="${cur===id}">${l}<span>${d}</span></button>`).join('');}
+function opts(){$('sp').innerHTML=ST.map(s=>`<optgroup label="Station ${s.n} · ${esc(s.name)}">${s.sp.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('')}</optgroup>`).join('');}
+
+function tonight(){
+ const list=S.entries.filter(e=>e.scope!=='private').sort((a,b)=>b.votes-a.votes);
+ $('botd').textContent=list.length?ALL[list[0].sp].name:'No votes yet';
+ $('cards').innerHTML=list.length?list.map(e=>{const b=ALL[e.sp];
+  return `<article class="sp card"><div class="ph">${e.img?`<img src="${e.img}" alt="${esc(b.name)}, photo by ${esc(e.who)}">`:art(e.sp)}</div><div class="bd"><h3>${esc(b.name)}</h3><span class="sci">${esc(b.sci)}</span>
+  <span class="note">by ${esc(e.who)} · ${esc(e.time)} · ${SCN[e.scope]}</span><span class="note">${esc(b.st.name)}${b.sens?' · exact location hidden':''}</span>${e.note?`<span class="note">“${esc(e.note)}”</span>`:''}${e.url&&e.kind==='audio'?`<audio controls src="${e.url}"></audio>`:''}
+  <div class="acts" style="margin-top:10px"><button type="button" class="btn" data-vote="${e.id}" aria-pressed="${!!e.voted}">${e.voted?'Voted':'Vote'} · ${e.votes}</button>${e.who==='You'?`<button type="button" class="btn" data-del="${e.id}">Remove</button>`:''}</div></div></article>`;}).join('')
+  :'<div class="empty">Nothing shared yet tonight. Add a sighting and choose My group or Public.</div>';
+}
+function render(){stations();metrics();profile();tonight();}
+
+function readMedia(file){return new Promise(res=>{
+ if(!file)return res(null);
+ if(file.type.startsWith('audio'))return res({kind:'audio',url:URL.createObjectURL(file)});
+ const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({kind:'image',img:c.toDataURL('image/jpeg',0.8)});};
+ im.onerror=()=>res(null);im.src=u;});}
+function preview(el,m){el.innerHTML=!m?'':(m.kind==='image'?`<img src="${m.img}" alt="Selected photo preview"><span class="note">Will be filed on this species' card</span>`:`<audio controls src="${m.url}"></audio>`)+'<button type="button" class="btn" data-clear>Remove</button>';}
+function addSighting(sp,m,note,sc){
+ const d=new Date(),time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ S.entries.push({id:'e'+d.getTime(),sp,who:'You',time,scope:sc,votes:0,voted:0,note,...(m||{})});S.seen[sp]=1;
+ const ok=save();render();
+ toast(`Saved to ${ALL[sp].name}${sc==='private'?'':" · added to tonight's sharing"}${ok?'':' (kept for this session only)'}`);
+}
+
+$('stations').addEventListener('click',e=>{
+ const l=e.target.closest('[data-log]'),o=e.target.closest('[data-open]');
+ if(l){const id=l.dataset.log;if(S.seen[id])delete S.seen[id];else S.seen[id]=1;save();stations();metrics();profile();const a=document.querySelector(`[data-log="${id}"]`);if(a)a.focus();}
+ else if(o)openDlg(o.dataset.open);
+});
+function gallery(id){const b=ALL[id],m=myMedia(id);
+ $('dgal').innerHTML=m.length?m.map((e,i)=>`<figure class="gi">${e.img?`<img src="${e.img}" alt="${esc(b.name)}, your photo ${i+1}">`:`<audio controls src="${e.url}" aria-label="Your recording ${i+1}"></audio>`}<button type="button" class="rm" data-del="${e.id}" aria-label="Remove ${e.img?'photo':'recording'} ${i+1} of ${esc(b.name)}">Remove</button></figure>`).join(''):art(id);}
+function openDlg(id){const b=ALL[id];dsp=id;dmedia=null;dscope='group';$('dname').textContent=b.name;$('dsci').textContent=b.sci;$('dwarn').hidden=!b.sens;$('dtxt').value='';$('dmedia').value='';$('dprev').innerHTML='';
+ gallery(id);segs($('dseg'),dscope);
+ const dl=$('dlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','');}
+$('dclose').addEventListener('click',()=>$('dlg').close());
+$('dseg').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if(!b)return;dscope=b.dataset.scope;segs($('dseg'),dscope);});
+$('dprev').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){dmedia=null;$('dmedia').value='';preview($('dprev'),null);}});
+$('prev').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){media=null;$('media').value='';preview($('prev'),null);}});
+$('dmedia').addEventListener('change',async e=>{dmedia=await readMedia(e.target.files[0]);preview($('dprev'),dmedia);});
+$('dform').addEventListener('submit',e=>{e.preventDefault();addSighting(dsp,dmedia,$('dtxt').value.trim(),dscope);$('dlg').close();});
+
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if(!b)return;scope=b.dataset.scope;segs($('seg'),scope);});
+$('sp').addEventListener('change',()=>{$('warn').hidden=!ALL[$('sp').value].sens;$('saved').textContent='';});
+$('media').addEventListener('change',async e=>{media=await readMedia(e.target.files[0]);preview($('prev'),media);});
+$('form').addEventListener('submit',e=>{e.preventDefault();const sp=$('sp').value;addSighting(sp,media,$('txt').value.trim(),scope);
+ $('saved').textContent=`Filed on the ${ALL[sp].name} card.`;$('txt').value='';$('media').value='';$('prev').innerHTML='';media=null;});
+
+$('dgal').addEventListener('click',e=>{const r=e.target.closest('[data-del]');if(r)removeEntry(r.dataset.del);});
+$('cards').addEventListener('click',e=>{const r=e.target.closest('[data-del]');if(r){removeEntry(r.dataset.del);return;}const b=e.target.closest('[data-vote]');if(!b)return;const x=S.entries.find(v=>v.id===b.dataset.vote);if(!x)return;x.voted=x.voted?0:1;x.votes+=x.voted?1:-1;save();tonight();const a=document.querySelector(`[data-vote="${x.id}"]`);if(a)a.focus();});
+$('reset').addEventListener('click',()=>{S=START();try{localStorage.removeItem(KEY)}catch(e){}render();toast('Demo reset');});
+const jump=e=>{const g=e.target.closest('[data-jump]');if(!g)return;if(location.hash&&location.hash!=='#notebook')location.hash='#notebook';setTimeout(()=>{const c=$('st-'+g.dataset.jump);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},30);};
+$('stamps').addEventListener('click',jump);
+function route(){const t=['notebook','add','tonight'].includes(location.hash.slice(1))?location.hash.slice(1):'notebook';
+ ['notebook','add','tonight'].forEach(v=>{$('v-'+v).hidden=v!==t;});
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+window.addEventListener('hashchange',route);
+
+opts();segs($('seg'),scope);$('warn').hidden=!ALL[$('sp').value].sens;render();route();
+}
+</script>
+</body>
+</html>
